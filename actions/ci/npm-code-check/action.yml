@@ -1,5 +1,11 @@
 name: CI - NPM Code Check
-description: Run code checks on the frontend codebase.
+description: Run code checks on the frontend codebase and audit its dependencies.
+
+inputs:
+  audit-level:
+    description: "Lowest severity of vulnerability that fails the audit. One of: low, moderate, high, critical"
+    required: false
+    default: "high"
 
 runs:
   using: composite
@@ -22,5 +28,14 @@ runs:
       run: |
         npm run format
         echo "✅ Formatting check passed"
+      working-directory: ${{ github.event.repository.name }}-frontend
+      shell: bash
+
+    - name: Audit dependencies
+      env:
+        AUDIT_LEVEL: ${{ inputs.audit-level }}
+      run: |
+        npm audit --audit-level="$AUDIT_LEVEL"
+        echo "✅ Dependency audit passed"
       working-directory: ${{ github.event.repository.name }}-frontend
       shell: bash
