@@ -13,9 +13,25 @@ This repository provides reusable Github Actions for use by repositories derivin
 
 See `./github/workflows/` or the linked Github Pages for example usage of these actions in CI workflows.
 
-## Ignoring a Vulnerability
+## Security Exceptions
 
-`python-security-check` fails when a dependency has a known vulnerability. When one doesn't affect your project and you can't update yet, ignore it for a while in your `pyproject.toml`:
+`python-security-check` runs Bandit on the code and pip-audit on the dependencies, and fails on anything that either finds.
+
+### In the Code
+
+When something that Bandit reports is fine, say so on the line itself, with the rule and the reason:
+
+```python
+import subprocess  # nosec B404 - runs git with fixed arguments, no shell
+```
+
+A `# nosec` without a rule or a reason fails, and so does one with a rule that doesn't exist, because Bandit would then ignore everything on the line.
+
+Bandit checks the package's folder. If the code is somewhere else, set the action's `path` input.
+
+### In a Dependency
+
+When a vulnerability in a dependency doesn't affect your project and you can't update yet, ignore it for a while in your `pyproject.toml`:
 
 ```toml
 [[tool.security-check.ignore]]
