@@ -17,6 +17,6 @@ runs:
 
     - name: Audit dependencies
       run: |
-        uv run pip-audit --desc
+        uv run python "$GITHUB_ACTION_PATH/audit.py"
         echo "✅ Dependency audit passed"
       shell: bash
