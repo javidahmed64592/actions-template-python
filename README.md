@@ -13,6 +13,19 @@ This repository provides reusable Github Actions for use by repositories derivin
 
 See `./github/workflows/` or the linked Github Pages for example usage of these actions in CI workflows.
 
+## Ignoring a Vulnerability
+
+`python-security-check` fails when a dependency has a known vulnerability. When one doesn't affect your project and you can't update yet, ignore it for a while in your `pyproject.toml`:
+
+```toml
+[[tool.security-check.ignore]]
+id = "CVE-2026-12345"
+reason = "Why it doesn't affect this project, and when the fix is expected."
+until = 2027-01-31
+```
+
+All three fields are required. After the `until` date the vulnerability counts again, so give the fix a little time to come out. The entry only affects CI: `uv run pip-audit` on your computer still reports the vulnerability.
+
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

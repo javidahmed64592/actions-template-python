@@ -21,6 +21,7 @@ Each action is a composite action in `actions/<group>/<name>/action.yml`:
 - The frontend is in `<repository>-frontend/`. If that folder exists, its jobs run. It needs the `type-check`, `lint`, `format`, `test:coverage` and `build` scripts, and has to build to `out/`.
 - `lint` and `format` only check. The fixing versions are `lint:fix` and `format:fix`.
 - `npm-code-check` also runs `npm audit`, and fails on high or critical vulnerabilities. Set its `audit-level` input to change that.
+- `python-security-check` fails on any known vulnerability, apart from those that the project ignores for now in `[[tool.security-check.ignore]]` in its `pyproject.toml`. The README shows how. `audit.py` next to the action reads them, and `tests/` tests it.
 - The version matches in `pyproject.toml`, `uv.lock` and the frontend's `package.json`.
 - The `ci-*` commands come from template-python, through the project's `dev` extra.
 - Projects that need extra Docker Compose files set `COMPOSE_FILE` for the whole job.
