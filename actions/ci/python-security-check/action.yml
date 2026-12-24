@@ -1,21 +1,32 @@
 name: CI - Python Security Check
-description: Run security checks on the codebase.
+description: Check the code with Bandit and the dependencies with pip-audit.
+
+inputs:
+  path:
+    description: "Folder with the code that Bandit checks. The package's folder if empty."
+    required: false
+    default: ""
 
 runs:
   using: composite
   steps:
     - name: Security check
+      env:
+        CODE_PATH: ${{ inputs.path || env.PACKAGE_NAME }}
       run: |
-        uv run bandit -r ${{ env.PACKAGE_NAME }} -f json -o bandit-report.json || true
-        echo "✅ Security check completed"
+        uv run python "$GITHUB_ACTION_PATH/scan.py" "$CODE_PATH"
+        echo "✅ Security check passed"
       shell: bash
 
+    # These run after a failed check too, so that one run shows everything that has to be fixed.
     - uses: actions/upload-artifact@v7
+      if: ${{ !cancelled() }}
       with:
         name: bandit-report
         path: bandit-report.json
 
     - name: Audit dependencies
+      if: ${{ !cancelled() }}
       run: |
         uv run python "$GITHUB_ACTION_PATH/audit.py"
         echo "✅ Dependency audit passed"

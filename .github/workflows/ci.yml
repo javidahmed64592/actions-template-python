@@ -47,7 +47,10 @@ jobs:
       - uses: actions/checkout@v6
       - uses: ./actions/setup/setup-uv-python
       - uses: ./actions/setup/install-python-dev
+      # There's no package here: the code is next to the actions that use it.
       - uses: ./actions/ci/python-security-check
+        with:
+          path: actions
 
   npm-code-check:
     runs-on: ubuntu-latest
