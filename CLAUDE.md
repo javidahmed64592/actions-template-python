@@ -13,6 +13,8 @@ Each action is a composite action in `actions/<group>/<name>/action.yml`:
 - `docker/` - Start and check the containers, and prepare releases
 - `docs/` - Build and publish Sphinx documentation
 
+`rulesets/` has a file for each ruleset, to import on GitHub. The README says which repository needs which.
+
 `.github/workflows/` runs the `setup`, `ci` and `docs` actions on this repository. **The `build` and `docker` actions aren't tested here,** so try changes to them in another repository by pointing its workflow at your branch.
 
 ## What the Actions Expect
@@ -29,6 +31,8 @@ Each action is a composite action in `actions/<group>/<name>/action.yml`:
 
 ## Conventions
 
+- **Job names are the interface between the workflows and the rulesets.** Every repository uses the same ones. Renaming one blocks every pull request until the rulesets change too.
+- Rulesets on GitHub don't update from the files here. Change both.
 - Keep inputs optional with a default, so that existing workflows carry on working.
 - Use `shell: bash` on every `run` step, and end each with a short `✅` message.
 - Name actions after what they do, and fill in `name` and `description`.
