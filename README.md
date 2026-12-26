@@ -42,6 +42,28 @@ until = 2027-01-31
 
 All three fields are required. After the `until` date the vulnerability counts again, so give the fix a little time to come out. The entry only affects CI: `uv run pip-audit` on your computer still reports the vulnerability.
 
+## Rulesets
+
+[rulesets/](rulesets/) has the rulesets that protect the `main` branches of these repositories. They only allow squashed pull requests with passing checks and resolved conversations.
+
+| Ruleset | Workflow | Required jobs | Add it to |
+| --- | --- | --- | --- |
+| `CI - Python` | `ci.yml` | `python-validate`, `python-code-check`, `python-tests`, `python-security-check` | Every repository |
+| `CI - NPM` | `ci.yml` | `npm-code-check`, `npm-tests` | Every repository |
+| `Docs` | `docs.yml` | `build-docs`, `publish-docs` | Every repository |
+| `Build` | `build.yml` | `build-frontend`, `build-wheel`, `verify-structure` | Repositories with that workflow |
+| `Template Docker Rules` | `docker.yml` | `build-docker`, `prepare-release`, `publish-release` | Repositories with that workflow |
+
+`CI - NPM` and `Docs` are the same as in [actions-template-rust](https://github.com/javidahmed64592/actions-template-rust), which has the rulesets for the Rust repositories.
+
+Add them in **Settings > Rules > Rulesets > New ruleset > Import a ruleset**, or with the [GitHub CLI](https://cli.github.com/):
+
+```sh
+gh api repos/<owner>/<repository>/rulesets --input "rulesets/CI - Python.json"
+```
+
+**Only add a ruleset to a repository that has its workflow.** GitHub waits forever for a check that no job reports, which blocks every pull request.
+
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
